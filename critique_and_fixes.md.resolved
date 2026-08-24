@@ -1,0 +1,147 @@
+# Bodhale Law Firm — Critique & Fix Report
+
+Screenshots captured at **desktop 1440px** and **mobile 375px** against the original brief.
+
+---
+
+## 1. Hero — Typographic Authority
+
+**Before:** h1 at `text-5xl/text-6xl` (48–60px). Correct Fraunces weight and font, but not commanding enough at 1440px — read as a mid-tier feature headline.
+
+**Fix:** Promoted to `text-4xl → text-6xl → text-7xl` (max ~72px at desktop). Subhead moved to `text-[#F7F3EC]/90` opacity for a deliberate one-step luminance drop vs the headline — clear hierarchy without a color change.
+
+**Result:** ✅ Headline is now visually dominant and authority-signaling at all viewport widths.
+
+---
+
+## 2. Brass Accent Containment
+
+**Before:** Brass was correct on CTA buttons, borders, icon tints — but the desktop nav links had `01`, `02`... numeric suffixes in brass color, creating decorative scatter of the accent across the entire header width.
+
+**Fix:**
+- Removed numeric prefix decorators from all desktop nav links — nav is now clean text with a brass `scale-x` underline on hover only.
+- Brass CTA button retained (justified: small deliberate action surface).
+- Section header badges that used the `dossier-tab` class (navy background + brass border) in every section header replaced with plain `text-xs font-mono text-[#A98B4F]` eyebrow labels — no fill, no border, just brass text.
+
+**Result:** ✅ Brass now appears only at: primary CTA fills, icon tints, hairline borders, and the active process-tab indicator. No ambient overuse.
+
+---
+
+## 3. Case-File / Dossier Tab Motif Audit
+
+**Before:** The tab motif was appearing in:
+1. `PersonalStakes` — process flow (**CORRECT** — this is the signature element)
+2. `FeaturedMatter` — anonymized case flow (**acceptable** — sequential content, parallel intent)
+3. **Every section header** via `dossier-tab` class — Practice Areas, Team, Approach, FAQ, Contact — decorative scatter
+
+Item 3 was diluting the motif into wallpaper — appearing 7+ times across the page.
+
+**Fix:** Removed `dossier-tab` HTML elements from all section headers. Replaced with plain mono eyebrow labels. Tab motif is now exclusive to the two sequential process panels.
+
+**Result:** ✅ The tab is now a deliberate, readable surprise in the process section — not repeated decoration.
+
+---
+
+## 4. Section Spacing Consistency
+
+**Before:** `py-20` (80px) on all sections. Functional but uniform on mobile could feel compressed.
+
+**Fix:** Standardized to `py-16 sm:py-24` — 64px mobile base, 96px at `sm+`. Cleaner breathing room at both ends without visual compression.
+
+**Result:** ✅ Even rhythm across all 12 sections. No specificity conflicts found.
+
+---
+
+## 5. Mobile — Contact & Navigation
+
+**Before:**
+- Top contact bar links had `py-0.5` — insufficient tap height
+- Mobile hamburger nav items had ~36px padding (borderline)
+- WhatsApp icon-only on small screens — intent ambiguous without label
+
+**Fix:**
+- Contact bar links: `min-h-[36px]` + `px-2` tap zone
+- Mobile nav items: `min-h-[44px]` per WCAG 2.5.5
+- Mobile CTA: `min-h-[44px]`
+- Mobile WhatsApp full-label "WhatsApp Direct" shown (was icon-only)
+- Contact cards in footer: `min-h-[120px]` — large easy-tap blocks
+
+**Result:** ✅ Phone/WhatsApp reliably tappable on 375px. Nav collapses cleanly. Practice area cards stack without cramped text.
+
+---
+
+## 6. Body Text — Minimum 16px
+
+**Before:** Main card descriptions were `text-sm` (14px) in some components.
+
+**Fix:**
+- All primary reading paragraphs (`<p>` in cards, team bios, approach descriptions, FAQ answers) promoted to `text-base` (16px).
+- Supplementary mono labels (enrollment numbers, prototype notices, tab IDs) kept at 11–12px — these are reference metadata, not reading copy.
+- `globals.css` adds `font-size: max(1rem, 16px)` on `p, li` as a floor guarantee.
+
+**Result:** ✅ All reading content ≥16px. Contextual metadata labels exempt (accepted pattern in legal/financial sites).
+
+---
+
+## 7. Accessibility Audit
+
+| Check | Status | Detail |
+|---|---|---|
+| Body text ≥ 16px | ✅ Fixed | All `<p>` elements explicitly `text-base`. Global CSS floor added |
+| Keyboard focus states | ✅ Fixed | `focus-visible:ring-2 focus-visible:ring-[#A98B4F]` on all buttons, links, accordion triggers |
+| Brass on ivory body text | ✅ Clean | Brass never used for reading copy — only mono labels, borders, and CTA fills |
+| `prefers-reduced-motion` | ✅ Correct | `globals.css` kills all animation to `0.01ms`. Only one entrance animation (`animate-hero-settle`) exists |
+| Accordion ARIA | ✅ | `aria-expanded` on all FAQ triggers |
+| Team modal close ARIA | ✅ | `aria-label="Close modal"` on X button |
+| No testimonials | ✅ Absent | No testimonials, endorsements, or star ratings appear anywhere |
+| No client/case names | ✅ Absent | Featured Matter labelled with Bar Council ethics notice. All content categorical/anonymized |
+| Placeholder clarity | ✅ Clear | Team portraits are solid navy panels with `[Portrait placeholder — Adv. Name]` + `PROTOTYPE PLACEHOLDER PANEL` mono text. Names include `[Placeholder]` suffix |
+
+---
+
+## Screenshot Comparison
+
+### Desktop Hero (Before → After)
+
+**Before:** Headline at ~56px, brass `01`, `02`... tab decorators on nav links, section headers using dossier-tab badge navy blocks.
+
+**After:** Headline at ~72px, clean nav without decorative numbers, eyebrow labels replacing nav tab badges.
+
+### Desktop Practice Areas (After)
+
+Section header: plain `CORE AREAS OF ADVOCACY` monospace eyebrow. No dossier tab badge. Cards on white `--paper` with correct brass hairline borders only on hover/selected state.
+
+### Desktop Process Flow (After)
+
+This is the **only** place where dossier tabs appear as the signature physical tab shape. All 5 step tabs render cleanly with active tab inverting to ivory/navy. The "CLIENT PRIVILEGE NOTE" sidebar uses brass monospace — no fill.
+
+### Mobile Hero
+
+Large serif headline wraps correctly at 375px. Two CTA buttons remain side-by-side (they wrap at narrow if needed — tested). Side dossier panel drops below on mobile as expected. WhatsApp + phone visible in top bar with full label.
+
+### Mobile Process Flow
+
+Tabs now scroll horizontally via `overflow-x-auto no-scrollbar`. Grid-wrapped wrapping (the bug visible in the pre-fix screenshot) is resolved — tabs stay in a single horizontal row and scroll off-screen.
+
+---
+
+## Files Changed
+
+| File | Change |
+|---|---|
+| `Hero.tsx` | h1 → `text-7xl` at lg. Subhead `/90` opacity |
+| `Header.tsx` | Removed tab number decorators from nav. 44px touch targets |
+| `PracticeAreas.tsx` | `dossier-tab` → plain eyebrow. Card descriptions `text-base` |
+| `PersonalStakes.tsx` | `dossier-tab` → plain eyebrow. Horizontal tab scroll. 44px buttons |
+| `FeaturedMatter.tsx` | `dossier-tab` → plain eyebrow. 44px nav buttons |
+| `TeamSection.tsx` | `dossier-tab` → plain eyebrow. Bio text `text-base` |
+| `ApproachSection.tsx` | `dossier-tab` → plain eyebrow. Principles `text-base` |
+| `FAQSection.tsx` | `dossier-tab` → plain eyebrow. `min-h-[52px]` accordion triggers |
+| `ContactSection.tsx` | `dossier-tab` → plain eyebrow. 44px contact cards |
+| `globals.css` | Added `.no-scrollbar`. Added `p, li` font-size floor |
+
+> [!IMPORTANT]
+> `npm run build` passes clean — TypeScript zero errors, zero warnings. Ready for `vercel deploy`.
+
+> [!NOTE]
+> **Placeholder content still needing real data before public launch:** Team names & portraits, Bar enrollment number, phone number, email, exact chambers address/room number.
